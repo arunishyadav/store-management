@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { Box, Toolbar } from '@mui/material';
 import useAuthStore from './store/authStore';
 import Header from './components/Header';
@@ -12,12 +12,15 @@ import MISReport from './pages/MISReport';
 import UserManagement from './pages/UserManagement';
 import HelpSupport from './pages/HelpSupport';
 import TrashBin from './pages/TrashBin';
+import POTracker from './pages/POTracker';
+import HomePOQuickTracker from './components/po/HomePOQuickTracker';
 import BottomNav from './components/BottomNav';
 import AiChatbot from './components/AiChatbot';
 
 const ProtectedLayout = () => {
   const token = useAuthStore((state) => state.token);
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const location = useLocation();
 
   if (!token) {
     return <Navigate to="/login" replace />;
@@ -43,6 +46,7 @@ const ProtectedLayout = () => {
         overflowX: 'hidden'
       }}>
         <Toolbar />
+        {location.pathname === '/entry-book' && <HomePOQuickTracker />}
         <Outlet />
       </Box>
       <BottomNav />
@@ -62,6 +66,7 @@ const App = () => {
         <Route path="/" element={<ProtectedLayout />}>
           <Route index element={<Navigate to="/entry-book" replace />} />
           <Route path="entry-book" element={<StockLedger />} />
+          <Route path="po-tracker" element={<POTracker />} />
           <Route path="materials" element={<Materials />} />
           <Route path="mis-report" element={<MISReport />} />
           <Route path="trash" element={<TrashBin />} />

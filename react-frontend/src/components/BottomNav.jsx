@@ -1,6 +1,6 @@
 import React from 'react';
 import { Paper, BottomNavigation, BottomNavigationAction } from '@mui/material';
-import { TableChart, Inventory, Assessment, People, HelpOutline, DeleteSweep } from '@mui/icons-material';
+import { TableChart, Inventory, Assessment, People, HelpOutline, DeleteSweep, LocalShipping } from '@mui/icons-material';
 import { useLocation, useNavigate } from 'react-router-dom';
 import useAuthStore from '../store/authStore';
 
@@ -11,7 +11,7 @@ const BottomNav = () => {
 
   // Helper to determine the active tab based on pathname
   let currentValue = location.pathname;
-  if (!['/entry-book', '/materials', '/mis-report', '/trash', '/users', '/help'].includes(currentValue)) {
+  if (!['/entry-book', '/po-tracker', '/materials', '/mis-report', '/trash', '/users', '/help'].includes(currentValue)) {
     currentValue = '/entry-book';
   }
 
@@ -29,6 +29,7 @@ const BottomNav = () => {
         }}
       >
         <BottomNavigationAction label="Entry" value="/entry-book" icon={<TableChart />} />
+        <BottomNavigationAction label="PO Track" value="/po-tracker" icon={<LocalShipping />} />
         <BottomNavigationAction label="Stock" value="/materials" icon={<Inventory />} />
         <BottomNavigationAction label="MIS" value="/mis-report" icon={<Assessment />} />
         <BottomNavigationAction label="Trash" value="/trash" icon={<DeleteSweep />} />

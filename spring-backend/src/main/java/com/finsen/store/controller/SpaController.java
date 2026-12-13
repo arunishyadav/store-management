@@ -15,6 +15,8 @@ public class SpaController {
         "/entry-book",
         "/materials",
         "/mis-report",
+        "/po-tracker",
+        "/trash",
         "/users",
         "/help",
         "/login"

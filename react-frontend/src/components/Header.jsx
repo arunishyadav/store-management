@@ -13,6 +13,7 @@ import useAuthStore from '../store/authStore';
 import useThemeStore from '../store/themeStore';
 import { useNavigate } from 'react-router-dom';
 import axios from '../services/api';
+import PONotificationBell from './po/PONotificationBell';
 
 const INDIAN_STATES = [
   "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", 
@@ -160,6 +161,9 @@ const Header = ({ onDrawerToggle }) => {
         
         {user && (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, sm: 1.5 } }}>
+            {/* PO Notification Bell */}
+            <PONotificationBell />
+
             {/* Theme Toggle Button */}
             <Tooltip title={mode === 'dark' ? "Switch to Light Mode" : "Switch to Dark Mode"}>
               <IconButton onClick={toggleTheme} color="inherit" size="small" sx={{ p: 1, borderRadius: 2 }}>

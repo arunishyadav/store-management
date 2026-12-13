@@ -8,6 +8,10 @@ server:
 spring:
   application:
     name: store-management
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
   
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:./storedb;DB_CLOSE_ON_EXIT=FALSE;AUTO_RECONNECT=TRUE}
